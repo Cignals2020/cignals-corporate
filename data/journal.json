@@ -1,5 +1,100 @@
 [
   {
+    "id": "2026-kozarocks-shutter-art",
+    "title": "沖縄・コザのシャッターアート｜KOZAROCKSから生まれた3つの作品",
+    "year": "2026",
+    "type": "journal",
+    "status": "published",
+    "excerpt": "KOZAROCKS 2026のイベント企画から生まれた、沖縄・コザのシャッターアート。地元アーティストと、ROCXビルとLAGOONコザに3つの作品を描きました。",
+    "body": "KOZAROCKS 2026の開催に向けたクラウドファンディングをきっかけに、Cignalsはイベント企画の一環として、沖縄・コザの商店街でシャッターアートを手がけました。ROCXビルに2作品、LAGOONコザに1作品。地元のアーティストと一緒に、3つのシャッターを描きました。\n\n僕たちは以前から、コザで商店街のシャッターをきれいにする活動を続けてきました。その中で出会ったアーティストたちと、今回はイベントが終わったあとも、通りを歩く人の目に留まる作品をつくることができました。",
+    "mainImage": "images/journal/2026-kozarocks-shutter-art/rocx-cover.webp",
+    "mainImageAlt": "沖縄・コザのROCXビルで、Yuya Hisadaさんが色の重なりでROCXの文字を描いたシャッターアート",
+    "sections": [
+      {
+        "title": "ROCXビル｜蜂と花、色と波紋",
+        "body": "kirinさんが描いたのは、大きな花と蜂。互いを支え合う蜂と花の関係を通して、「循環と再生」を表現しています。もう一面では、Yuya Hisadaさんが色の重なりと波紋で「ROCX」の文字を描きました。同じ建物に並ぶ、ふたつの違う表現です。",
+        "photos": [
+          {
+            "src": "images/journal/2026-kozarocks-shutter-art/kirin-bee-process-wide.webp",
+            "alt": "ROCXビルのシャッターに、緑の葉と大きな花を描いている途中の全景",
+            "caption": "kirin｜「蜂と花」の制作途中",
+            "width": 960,
+            "height": 640
+          },
+          {
+            "src": "images/journal/2026-kozarocks-shutter-art/kirin-bee-process-detail.webp",
+            "alt": "夜のROCXビルで、kirinさんがシャッターの下部に色を重ねる様子",
+            "caption": "kirin｜花のまわりに色を重ねる",
+            "width": 639,
+            "height": 960
+          },
+          {
+            "src": "images/journal/2026-kozarocks-shutter-art/yuya-rocx-process-layout.webp",
+            "alt": "ROCXビルのシャッターに青い図形を描き始めた段階",
+            "caption": "Yuya Hisada｜「ROCX」の制作途中",
+            "width": 960,
+            "height": 639
+          },
+          {
+            "src": "images/journal/2026-kozarocks-shutter-art/yuya-rocx-process-paint.webp",
+            "alt": "Yuya HisadaさんがROCXの文字を描いたシャッターの下部を仕上げている様子",
+            "caption": "Yuya Hisada｜色と形が重なっていく",
+            "width": 960,
+            "height": 640
+          }
+        ]
+      },
+      {
+        "title": "LAGOONコザ｜街に飛び出す3羽の燕",
+        "body": "LAGOONコザには、kirinさんが3羽の燕を描きました。人が集まり、出会い、つながるこの場所を、燕の姿に重ねた作品です。",
+        "photos": [
+          {
+            "src": "images/journal/2026-kozarocks-shutter-art/kirin-lagoon-process-outline.webp",
+            "alt": "LAGOONコザのシャッターに燕の輪郭を描き始めた段階",
+            "caption": "kirin｜燕の輪郭を描く",
+            "width": 960,
+            "height": 720
+          },
+          {
+            "src": "images/journal/2026-kozarocks-shutter-art/kirin-lagoon-process-paint.webp",
+            "alt": "LAGOONコザのシャッターに3羽の燕と色の輪が見えてきた制作途中の様子",
+            "caption": "kirin｜色を重ねて燕の姿が見えてきたところ",
+            "width": 960,
+            "height": 720
+          }
+        ]
+      }
+    ],
+    "closing": "シャッターがきれいになるだけでも、まちが少しだけ明るくなる。KOZAROCKSをきっかけに、そんな仕事を手がけることができました。コザに来たら、ぜひ商店街を歩きながら探してみてください。",
+    "completedPhotos": [
+      {
+        "src": "images/journal/2026-kozarocks-shutter-art/rocx-completed-sponsors.webp",
+        "alt": "ROCXビルの完成したシャッターアートと右下の協賛ロゴ",
+        "caption": "ROCXビル｜Yuya Hisadaさんの完成作品・協賛ロゴ入り",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "images/journal/2026-kozarocks-shutter-art/lagoon-completed-sponsors.webp",
+        "alt": "LAGOONコザの完成した3羽の燕のシャッターアートと右下の協賛ロゴ",
+        "caption": "LAGOONコザ｜kirinさんの完成作品・協賛ロゴ入り",
+        "width": 1200,
+        "height": 800
+      }
+    ],
+    "tags": [
+      "沖縄",
+      "コザ",
+      "シャッターアート",
+      "KOZAROCKS"
+    ],
+    "publishedAt": "2026-11-30",
+    "credits": {
+      "企画・制作進行": "Cignals",
+      "作品制作": "kirin（ROCXビル・LAGOONコザ）、Yuya Hisada（ROCXビル）"
+    }
+  },
+  {
     "id": "2026-okano-valve-training",
     "title": "企業研修でKOZA BASECAMPをご利用いただきました",
     "year": "2026",
