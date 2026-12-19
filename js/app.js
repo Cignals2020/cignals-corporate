@@ -13,6 +13,23 @@ const fetchJSON = async (path) => {
 };
 
 const JOURNAL_PUBLIC_FEED = 'https://cignals-journal-studio.toyosato-r.chatgpt.site/public-journal/feed.json';
+const ONML_ARTIST_LINKS = [
+  { url: 'https://www.instagram.com/yukb_feelbomb/', label: '¥uK-B｜Instagram' },
+  { url: 'https://music.apple.com/jp/artist/%C2%A5uk-b/641027721', label: '¥uK-B｜Apple Music' },
+  { url: 'https://www.tunecore.co.jp/artists/yukb_jst', label: '¥uK-B｜TuneCore Japan' },
+];
+const fixOnmlArtistLinks = (article) => {
+  if (!/^one-night-make-love-0[123]$/.test(article.id)) return article;
+  const spotifyKoza = (url) => /^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?artist\/1kVzQ28VHuApj0yaSAFDyJ(?:[\/?#]|$)/i.test(url);
+  const normalized = (url) => String(url || '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
+  const official = new Set(ONML_ARTIST_LINKS.map(link => normalized(link.url)));
+  const sections = (article.sections || []).map(section => ({
+    ...section,
+    links: (section.links || []).filter(link => !official.has(normalized(link.url))).map(link => spotifyKoza(link.url) ? { ...link, label: 'KOZA BASECAMP｜Spotify（アーティストページ）' } : link),
+  }));
+  return { ...article, sections: [...sections, { title: '¥uK-Bの公式リンク', links: ONML_ARTIST_LINKS }] };
+};
+
 const loadJournal = async () => {
   const staticArticles = fetchJSON('data/journal.json');
   if (location.protocol === 'file:') return staticArticles;
@@ -29,7 +46,7 @@ const loadJournal = async () => {
   })();
   const [existing, added] = await Promise.all([staticArticles, remoteArticles]);
   const ids = new Set(existing.map(article => article.id));
-  return [...added.filter(article => !ids.has(article.id)), ...existing];
+  return [...added.filter(article => !ids.has(article.id)).map(fixOnmlArtistLinks), ...existing];
 };
 
 const escapeHTML = (value = '') => String(value).replace(/[&<>"]/g, (s) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[s]));
