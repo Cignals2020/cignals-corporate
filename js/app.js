@@ -12,6 +12,26 @@ const fetchJSON = async (path) => {
   }
 };
 
+const JOURNAL_PUBLIC_FEED = 'https://cignals-journal-studio.toyosato-r.chatgpt.site/public-journal/feed.json';
+const loadJournal = async () => {
+  const staticArticles = fetchJSON('data/journal.json');
+  if (location.protocol === 'file:') return staticArticles;
+  const remoteArticles = (async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 1800);
+    try {
+      const response = await fetch(JOURNAL_PUBLIC_FEED, { cache: 'no-store', credentials: 'omit', signal: controller.signal });
+      if (!response.ok) return [];
+      const data = await response.json();
+      return Array.isArray(data) ? data.filter(article => article && article.status === 'published' && /^[-a-z0-9]+$/.test(article.id) && typeof article.title === 'string') : [];
+    } catch { return []; }
+    finally { clearTimeout(timeout); }
+  })();
+  const [existing, added] = await Promise.all([staticArticles, remoteArticles]);
+  const ids = new Set(existing.map(article => article.id));
+  return [...added.filter(article => !ids.has(article.id)), ...existing];
+};
+
 const escapeHTML = (value = '') => String(value).replace(/[&<>"]/g, (s) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[s]));
 const media = (src, alt) => src ? `<img src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" loading="lazy">` : `<div class="placeholder">写真素材を追加してください</div>`;
 const tagList = (items = []) => `<div class="tags">${items.map(s => `<span class="tag">${escapeHTML(s)}</span>`).join('')}</div>`;
@@ -112,6 +132,14 @@ const journalPhotoGrid = (photos = []) => photos.length ? `<div class="journal-p
   </figure>`).join('')}
 </div>` : '';
 
+const journalLinks = (links = []) => links.map(({ url, label }) => {
+  try {
+    const parsed = new URL(url);
+    if (!['https:', 'http:'].includes(parsed.protocol)) return '';
+    return `<p><a href="${escapeHTML(parsed.href)}" rel="noopener noreferrer">${escapeHTML(label || parsed.href)}</a></p>`;
+  } catch { return ''; }
+}).join('');
+
 const journalArticle = (j) => {
   const sections = j.sections || [];
   const credits = j.credits ? Object.entries(j.credits).map(([k, v]) => `<dt>${escapeHTML(k)}</dt><dd>${escapeHTML(v)}</dd>`).join('') : '';
@@ -121,11 +149,13 @@ const journalArticle = (j) => {
       <div class="meta"><span>${escapeHTML(j.publishedAt || j.year)}</span><span>${escapeHTML(j.type)}</span></div>
       <h2>${escapeHTML(j.title)}</h2>
       <p class="lead">${escapeHTML(j.excerpt)}</p>
+      ${j.mainImageCaption ? `<p class="meta">${escapeHTML(j.mainImageCaption)}</p>` : ''}
       ${journalParagraphs(j.body)}
       ${sections.map(section => `<section class="journal-photo-section">
         <h3>${escapeHTML(section.title)}</h3>
         ${journalParagraphs(section.body)}
         ${journalPhotoGrid(section.photos)}
+        ${journalLinks(section.links)}
       </section>`).join('')}
       ${journalParagraphs(j.closing)}
       ${tagList(j.tags || [])}
@@ -165,7 +195,7 @@ const serviceDetail = (s) => {
 };
 
 const mountHome = async () => {
-  const [projects, journal, services] = await Promise.all([fetchJSON('data/projects.json'), fetchJSON('data/journal.json'), fetchJSON('data/services.json')]);
+  const [projects, journal, services] = await Promise.all([fetchJSON('data/projects.json'), loadJournal(), fetchJSON('data/services.json')]);
   const projectGrid = document.querySelector('#projectGrid');
   const journalGrid = document.querySelector('#journalGrid');
   const serviceGrid = document.querySelector('#serviceGrid');
@@ -201,7 +231,7 @@ const mountProjects = async () => {
 };
 
 const mountJournal = async () => {
-  const journal = await fetchJSON('data/journal.json');
+  const journal = await loadJournal();
   document.querySelector('#journalArticleList').innerHTML = journal.map(journalArticle).join('');
   const articleId = window.location.hash.slice(1);
   if (articleId) document.getElementById(articleId)?.scrollIntoView({ block: 'start' });
