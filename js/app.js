@@ -27,6 +27,9 @@ const fixOnmlArtistLinks = (article) => {
     ...section,
     links: (section.links || []).filter(link => !official.has(normalized(link.url))).map(link => spotifyKoza(link.url) ? { ...link, label: 'KOZA BASECAMP｜Spotify（アーティストページ）' } : link),
   }));
+  if (article.id === 'one-night-make-love-01' && !sections.some(section => section.links.some(link => normalized(link.url) === 'https://linkco.re/veg4g9vq'))) {
+    sections.push({ title: 'アルバム配信', links: [{ url: 'https://linkco.re/vEG4g9VQ', label: 'FEEL CAMP SESSION｜配信ページ' }] });
+  }
   return { ...article, sections: [...sections, { title: '¥uK-Bの公式リンク', links: ONML_ARTIST_LINKS }] };
 };
 
