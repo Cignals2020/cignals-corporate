@@ -13,6 +13,77 @@ const fetchJSON = async (path) => {
 };
 
 const JOURNAL_PUBLIC_FEED = 'https://cignals-journal-studio.toyosato-r.chatgpt.site/public-journal/feed.json';
+const ONML_PART_ONE_FALLBACK = {
+  "id": "one-night-make-love-01",
+  "title": "一泊一曲、コザで生まれる音楽",
+  "year": "2026",
+  "publishedAt": "2026-12-28",
+  "type": "journal",
+  "status": "published",
+  "excerpt": "夕方、コザのスタジオに集まって、初めて誰と歌うかを知る。その夜に一曲を録り、翌朝には商店街で、できたばかりの曲を歌う。そんな一泊を企画した¥uK-Bさんに、始まりの話を聞きました。",
+  "body": "",
+  "mainImage": "https://cignals-journal-studio.toyosato-r.chatgpt.site/public-journal/assets/one-night-make-love-01/02d15d48-23c0-4c5c-ac91-c0615cc8438e",
+  "mainImageAlt": "コザの街並みをコラージュした『FEEL CAMP SESSION』のアルバムジャケット。",
+  "mainImageCaption": "",
+  "sections": [
+    {
+      "title": "",
+      "body": "スタジオでの音楽制作と、コザに泊まることをつなげられないか。地元にアーティストを招いて、街で一緒に過ごしながら曲をつくってみたい。コザ出身の¥uK-Bさんがそう考えたことから、KOZA BASECAMPで「One Night Make Love」が始まりました。",
+      "photos": [],
+      "links": []
+    },
+    {
+      "title": "誰と歌うかは、当日までわからない",
+      "body": "参加者の組み合わせは、¥uK-Bさんが考えます。曲の土台をつくるビートメーカーには事前に共演者を伝えますが、歌う側が相手を知るのは当日です。\n\n集まったら、まずはどんな曲にするかを話し合う。ドラムのリズムが見えてくると、ラッパーたちは歌詞を書き始めます。\n\n初回、¥uK-Bさんは招いたアーティストたちの制作を見守るつもりでした。ところが、スタジオで組み上がっていくビートを聴いているうちに、自分もこの音に声を乗せたくなったといいます。\n\n後日、歌詞を書き、自分のパートを録音しました。誰と誰を引き合わせるかは考えていても、どんな曲になるかまでは決めていない。企画した本人も、そこで生まれた音に引き込まれたのです。",
+      "photos": [
+        {
+          "src": "https://cignals-journal-studio.toyosato-r.chatgpt.site/public-journal/assets/one-night-make-love-01/05f3f5bb-bf1f-4694-b854-5caec9b15d53",
+          "alt": "DSC08345",
+          "caption": "制作中の風景"
+        }
+      ],
+      "links": []
+    },
+    {
+      "title": "翌朝は、商店街で撮影",
+      "body": "夜の録音が終わると、参加者には仮のミックスが渡されます。¥uK-Bさんは、録ったばかりの曲をつい何度も聴いてしまうそうです。\n\n翌朝は再び集まり、今度は商店街へ。前の晩につくった曲を歌う姿を撮影します。\n\nこうして発表された4曲に、新たなセッションでつくった曲を加えたのが、全17曲のコンピレーションアルバム『FEEL CAMP SESSION』です。\n\n第2部では、¥uK-Bさんが普段は別々に活動するアーティストを引き合わせる理由を聞きます。",
+      "photos": [
+        {
+          "src": "https://cignals-journal-studio.toyosato-r.chatgpt.site/public-journal/assets/one-night-make-love-01/0ad80762-2536-4b7a-a104-b5136311714a",
+          "alt": "Instagram post - 14",
+          "caption": ""
+        }
+      ],
+      "links": []
+    },
+    {
+      "title": "リリース情報",
+      "body": "KOZA BASECAMP × ¥uK-B presents FEEL CAMP SESSION\n\n2027年1月5日配信予定／全17曲\n\nリリースに関する続報は、KOZA BASECAMPのInstagramでお知らせします。\n\nKOZA BASECAMPは、コザ一番街の創作拠点です。音楽をつくる人、写真を撮る人、絵を描く人が、それぞれつくりたいものを持ち寄ります。ひとりで作品の続きをつくったり、仲間とグループ展を開いたりできる場所です。",
+      "photos": [],
+      "links": [
+        {
+          "url": "https://www.instagram.com/koza_basecamp/",
+          "label": "KOZA BASECAMPのInstagram"
+        },
+        {
+          "url": "https://basecamp.cignals.jp/",
+          "label": "KOZA BASECAMP 公式サイト"
+        },
+        {
+          "url": "https://linkco.re/vEG4g9VQ",
+          "label": "FEEL CAMP SESSION｜配信ページ"
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "FEEL CAMP SESSION",
+    "KOZA BASECAMP",
+    "One Night Make Love",
+    "音楽",
+    "コザ"
+  ]
+};
 const ONML_ARTIST_LINKS = [
   { url: 'https://www.instagram.com/yukb_feelbomb/', label: '¥uK-B｜Instagram' },
   { url: 'https://music.apple.com/jp/artist/%C2%A5uk-b/641027721', label: '¥uK-B｜Apple Music' },
@@ -41,15 +112,16 @@ const loadJournal = async () => {
     const timeout = setTimeout(() => controller.abort(), 1800);
     try {
       const response = await fetch(JOURNAL_PUBLIC_FEED, { cache: 'no-store', credentials: 'omit', signal: controller.signal });
-      if (!response.ok) return [];
+      if (!response.ok) return null;
       const data = await response.json();
-      return Array.isArray(data) ? data.filter(article => article && article.status === 'published' && /^[-a-z0-9]+$/.test(article.id) && typeof article.title === 'string') : [];
-    } catch { return []; }
+      return Array.isArray(data) ? data.filter(article => article && article.status === 'published' && /^[-a-z0-9]+$/.test(article.id) && typeof article.title === 'string') : null;
+    } catch { return null; }
     finally { clearTimeout(timeout); }
   })();
   const [existing, added] = await Promise.all([staticArticles, remoteArticles]);
   const ids = new Set(existing.map(article => article.id));
-  return [...added.filter(article => !ids.has(article.id)).map(fixOnmlArtistLinks), ...existing];
+  const published = (added ?? [ONML_PART_ONE_FALLBACK]).filter(article => !ids.has(article.id));
+  return [...published.map(fixOnmlArtistLinks), ...existing];
 };
 
 const escapeHTML = (value = '') => String(value).replace(/[&<>"]/g, (s) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[s]));
