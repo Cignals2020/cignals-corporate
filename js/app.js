@@ -112,16 +112,15 @@ const loadJournal = async () => {
     const timeout = setTimeout(() => controller.abort(), 1800);
     try {
       const response = await fetch(JOURNAL_PUBLIC_FEED, { cache: 'no-store', credentials: 'omit', signal: controller.signal });
-      if (!response.ok) return [];
+      if (!response.ok) return null;
       const data = await response.json();
-      return Array.isArray(data) ? data.filter(article => article && article.status === 'published' && /^[-a-z0-9]+$/.test(article.id) && typeof article.title === 'string') : [];
-    } catch { return []; }
+      return Array.isArray(data) ? data.filter(article => article && article.status === 'published' && /^[-a-z0-9]+$/.test(article.id) && typeof article.title === 'string') : null;
+    } catch { return null; }
     finally { clearTimeout(timeout); }
   })();
   const [existing, added] = await Promise.all([staticArticles, remoteArticles]);
   const ids = new Set(existing.map(article => article.id));
-  const published = added.filter(article => !ids.has(article.id));
-  if (!published.some(article => article.id === ONML_PART_ONE_FALLBACK.id) && !ids.has(ONML_PART_ONE_FALLBACK.id)) published.push(ONML_PART_ONE_FALLBACK);
+  const published = (added ?? [ONML_PART_ONE_FALLBACK]).filter(article => !ids.has(article.id));
   return [...published.map(fixOnmlArtistLinks), ...existing];
 };
 
