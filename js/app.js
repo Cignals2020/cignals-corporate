@@ -94,14 +94,21 @@ const fixOnmlArtistLinks = (article) => {
   const spotifyKoza = (url) => /^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?artist\/1kVzQ28VHuApj0yaSAFDyJ(?:[\/?#]|$)/i.test(url);
   const normalized = (url) => String(url || '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
   const official = new Set(ONML_ARTIST_LINKS.map(link => normalized(link.url)));
-  const sections = (article.sections || []).map(section => ({
+  const partTwo = article.id === 'one-night-make-love-02';
+  const removeRepeatedIntro = (section, index, all) =>
+    partTwo && index === 0 && section.title === '本文' &&
+    all[1]?.title === '一緒に作るから、気づくことがある' &&
+    String(section.body || '').startsWith('一緒に曲を作った人たちが、次に現場で会ったとき、自然に挨拶できるようになってほしい。') &&
+    String(section.body || '').trim().endsWith('共作の先に作りたい関係まで、¥uK-Bさんの話を紹介します。') &&
+    !(section.photos || []).length && !(section.links || []).length;
+  const sections = (article.sections || []).filter((section, index, all) => !removeRepeatedIntro(section, index, all)).map(section => ({
     ...section,
     links: (section.links || []).filter(link => !official.has(normalized(link.url))).map(link => spotifyKoza(link.url) ? { ...link, label: 'KOZA BASECAMP｜Spotify（アーティストページ）' } : link),
   }));
   if (['one-night-make-love-01', 'one-night-make-love-02'].includes(article.id) && !sections.some(section => section.links.some(link => normalized(link.url) === 'https://linkco.re/veg4g9vq'))) {
     sections.push({ title: 'アルバム配信', links: [{ url: 'https://linkco.re/vEG4g9VQ', label: 'FEEL CAMP SESSION｜配信ページ' }] });
   }
-  return { ...article, sections: [...sections, { title: '¥uK-Bの公式リンク', links: ONML_ARTIST_LINKS }] };
+  return { ...article, ...(partTwo && article.mainImageCaption === 'コンピレーションアルバム「FEEL CAMP SESSION」のジャケット' ? { mainImageCaption: '' } : {}), sections: [...sections, { title: '¥uK-Bの公式リンク', links: ONML_ARTIST_LINKS }] };
 };
 
 const loadJournal = async () => {
